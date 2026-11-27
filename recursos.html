@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video y guía | Mi UPC Sostenible</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="icon" type="image/svg+xml" href="iconos/favicon.svg">
+  <script src="menu.js" defer></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="cabecera">
+  <div class="contenedor barra">
+    <a class="marca" href="index.html" aria-label="Mi UPC Sostenible, ir al inicio">
+      <img src="iconos/favicon.svg" alt="" width="42" height="42">
+      Mi UPC Sostenible
+    </a>
+
+    <button id="boton-menu" class="hamburguesa" type="button"
+            aria-controls="navegacion" aria-expanded="false" aria-label="Abrir menú">
+      <span class="lineas" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span id="texto-menu">Menú</span>
+    </button>
+
+    <nav id="navegacion" class="navegacion" aria-label="Navegación principal">
+      <ul class="menu">
+        <li><a href="index.html#inicio">Inicio</a></li>
+        <li><a href="index.html#nosotros">Nosotros</a></li>
+        <li>
+          <details id="resolver" class="desplegable">
+            <summary>Resolver</summary>
+            <ul class="submenu">
+              <li><a href="index.html#servicios">Eco-Empaques</a></li>
+              <li><a href="index.html#orientador">Mapa Reciclaje</a></li>
+              <li><a href="index.html#puntos-verde">Green Points</a></li>
+              <li><a href="index.html#contacto">Contáctanos</a></li>
+            </ul>
+          </details>
+        </li>
+        <li><a href="recursos.html" aria-current="page">Video y guía</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido" class="seccion contenedor" tabindex="-1">
+  <p class="etiqueta">El contexto de nuestra propuesta</p>
+  <h1>Producción y consumo responsables en el campus.</h1>
+
+  <div class="dos-columnas guia-layout">
+    <div>
+      <div class="video-marco">
+        <iframe class="video" src="https://www.youtube.com/embed/tcs8ohx9kgI"
+                title="Video sobre ODS 12 - Producción y Consumo Responsables"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
+      </div>
+      <p class="nota">Video explicativo sobre la importancia del ODS 12 y la reducción de plásticos.</p>
+      <p><a href="https://www.youtube.com/watch?v=tcs8ohx9kgI" target="_blank" rel="noopener noreferrer">Abrir el video en YouTube</a> si tu red bloquea reproductores incrustados.</p>
+    </div>
+
+    <div>
+      <h2>De la conciencia a la acción ambiental</h2>
+      <p>Usamos el marco del ODS 12 como punto de partida para transformar los campus de la UPC en espacios con cero plásticos de un solo uso.</p>
+      <ol class="pasos-guia">
+        <li><strong>Identifica</strong> lugares de comida con empaques biodegradables o reutilizables.</li>
+        <li><strong>Clasifica</strong> tus residuos en las estaciones de tu pabellón (A, B o C).</li>
+        <li><strong>Suma y canjea</strong> tus Green Points por beneficios en el campus.</li>
+      </ol>
+      <div class="acciones-hero">
+        <a class="boton" href="index.html#orientador">Ir al mapa de reciclaje</a>
+        <a class="enlace" href="index.html#puntos-verde">Ver Green Points</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <p><strong>Mi UPC Sostenible</strong> · Proyecto ODS 12: Producción y Consumo Responsables</p>
+    <p>Contacto: contacto@upcsostenible.edu.pe | Campus Monterrico, Villa, San Isidro, San Miguel</p>
+    <nav class="redes" aria-label="Redes sociales del proyecto">
+      <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"><img src="iconos/facebook.svg" alt="" width="24" height="24">Facebook</a>
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"><img src="iconos/instagram.svg" alt="" width="24" height="24">Instagram</a>
+      <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><img src="iconos/youtube.svg" alt="" width="24" height="24">YouTube</a>
+    </nav>
+    <p>© 2026 Mi UPC Sostenible · Proyecto académico UPC · <a href="FUENTES.txt">Créditos de recursos</a></p>
+  </div>
+</footer>
+
+<!-- ASISTENTE EMERGENTE HAI (VOZ + CHAT GUIADO) -->
+<button type="button" id="hai-launcher" class="hai-launcher"
+        aria-haspopup="dialog" aria-expanded="false" aria-controls="hai-panel">
+  <span aria-hidden="true">💬</span>
+  <span>Asistente Eco</span>
+</button>
+
+<aside id="hai-panel" class="hai-panel" role="dialog" aria-modal="false"
+       aria-labelledby="hai-titulo" hidden>
+  <header class="hai-header">
+    <div>
+      <h2 id="hai-titulo">Asistente Mi UPC Sostenible</h2>
+      <p class="hai-transparencia">IA orientativa · Basada en guías del campus (no realiza trámites oficiales)</p>
+    </div>
+    <div class="hai-acciones-cabecera">
+      <button type="button" id="hai-reiniciar" class="hai-btn-icono"
+              title="Reiniciar conversación" aria-label="Reiniciar conversación">↺</button>
+      <button type="button" id="hai-cerrar" class="hai-btn-icono"
+              title="Cerrar asistente (Esc)" aria-label="Cerrar asistente">✕</button>
+    </div>
+  </header>
+
+  <div id="hai-alerta" class="hai-alerta" role="alert" hidden></div>
+
+  <div id="hai-mensajes" class="hai-mensajes" aria-live="polite"></div>
+
+  <div id="hai-sugerencias" class="hai-sugerencias" aria-label="Consultas rápidas"></div>
+
+  <form id="hai-formulario" class="hai-formulario">
+    <label for="hai-entrada" class="saltar">Escribe o dicta tu consulta</label>
+    <input type="text" id="hai-entrada" placeholder="Pregunta por reciclaje, empaques o puntos..." autocomplete="off">
+    <button type="button" id="hai-voz" class="hai-btn-voz"
+            aria-label="Dictar consulta por voz" aria-pressed="false" title="Dictar por voz">🎤</button>
+    <button type="submit" class="hai-btn-enviar">Enviar</button>
+  </form>
+</aside>
+
+</body>
+</html>

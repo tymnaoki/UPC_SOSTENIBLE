@@ -1,0 +1,8 @@
+MI UPC SOSTENIBLE — VERSIÓN MEJORADA v2 (UX/UI + HAI)
+Archivos incluidos:
+- index.html
+- recursos.html
+- confirmacion.html
+- css/estilos.css
+- menu.js
+- FUENTES.txt

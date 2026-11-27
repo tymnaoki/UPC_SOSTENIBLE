@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi UPC Sostenible | ODS 12</title>
+  <link rel="icon" type="image/svg+xml" href="iconos/favicon.svg">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="menu.js" defer></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="cabecera">
+  <div class="contenedor barra">
+    <a class="marca" href="#inicio" aria-label="Mi UPC Sostenible, ir al inicio">
+      <img src="iconos/favicon.svg" alt="" width="42" height="42">
+      Mi UPC Sostenible
+    </a>
+
+    <button id="boton-menu" class="hamburguesa" type="button"
+            aria-controls="navegacion" aria-expanded="false" aria-label="Abrir menú">
+      <span class="lineas" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span id="texto-menu">Menú</span>
+    </button>
+
+    <nav id="navegacion" class="navegacion" aria-label="Navegación principal">
+      <ul class="menu">
+        <li><a href="#inicio" aria-current="page">Inicio</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li>
+          <details id="resolver" class="desplegable">
+            <summary>Resolver</summary>
+            <ul class="submenu">
+              <li><a href="#servicios">Eco-Empaques</a></li>
+              <li><a href="#orientador">Mapa Reciclaje</a></li>
+              <li><a href="#puntos-verde">Green Points</a></li>
+              <li><a href="#contacto">Contáctanos</a></li>
+            </ul>
+          </details>
+        </li>
+        <li><a href="recursos.html">Video y guía</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+  <section id="inicio" class="hero contenedor dos-columnas" aria-labelledby="titulo" tabindex="-1">
+    <div>
+      <p class="etiqueta">ODS 12 · Producción y Consumo Responsables</p>
+      <h1 id="titulo">Tu impacto tiene premio.<br>Suma Green Points.</h1>
+      <p>Desarrollo sostenible y reducción de plásticos de un solo uso en los campus de la UPC. Identifica opciones de comida consciente y recicla en tu facultad.</p>
+      <div class="acciones-hero">
+        <a class="boton" href="#puntos-verde">Ver mis Green Points</a>
+        <a class="enlace" href="recursos.html">Conocer la iniciativa</a>
+      </div>
+      <p class="nota">Plataforma educativa para la gestión ambiental en campus UPC.</p>
+    </div>
+    <figure class="postal">
+      <img class="foto" src="imagenes/feria.jpg" alt="Productos frescos y consumo responsable en la comunidad UPC" width="1000" height="667">
+      <figcaption>Cada acción en el campus cuenta.</figcaption>
+    </figure>
+  </section>
+
+  <section id="nosotros" class="seccion fondo" tabindex="-1">
+    <div class="contenedor dos-columnas">
+      <img class="foto" src="imagenes/mochila.jpg" alt="Mochila universitaria para uso diario en el campus" width="1000" height="667" loading="lazy">
+      <div>
+        <p class="etiqueta">Fomentando la conciencia ambiental</p>
+        <h2>Reduciendo el plástico en nuestra comunidad.</h2>
+        <p>Somos un equipo enfocado en transformar los hábitos de consumo dentro de los campus de la UPC (Monterrico, San Isidro, Villa y San Miguel), promoviendo alternativas eco-amigables frente al plástico de un solo uso.</p>
+        <h3>Nuestra Misión</h3>
+        <p>Promover iniciativas sostenibles conectando la tecnología con la acción directa para reducir el desperdicio de plástico en las cafeterías y pabellones.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicios" class="seccion contenedor" tabindex="-1">
+    <p class="etiqueta">Directorio de Consumo Responsable</p>
+    <h2>Establecimientos Eco-Amigables</h2>
+    <p>Filtra los negocios y cafetines de la UPC según el tipo de empaque sostenible que ofrecen:</p>
+
+    <div class="filtros-contenedor">
+      <label for="filtro-empaque"><strong>Tipo de empaque:</strong></label>
+      <select id="filtro-empaque" class="input-control">
+        <option value="todos">Todos los empaques</option>
+        <option value="biodegradable">Biodegradable</option>
+        <option value="reutilizable">Reutilizable / Sin plástico</option>
+        <option value="compostable">Compostable</option>
+      </select>
+      <button type="button" id="btn-limpiar-empaque" class="boton boton-limpiar" hidden>Limpiar filtro</button>
+    </div>
+
+    <div id="lista-establecimientos" class="tarjetas">
+      <article class="tarjeta tarjeta-eco" data-empaque="biodegradable">
+        <span class="badge">Biodegradable</span>
+        <h3>Cafetín Pabellón A</h3>
+        <p><strong>Ubicación:</strong> Pabellón A - Piso 1</p>
+        <p>Ofrece cubiertos de bambú y envases descartables de bagazo de caña de azúcar.</p>
+      </article>
+
+      <article class="tarjeta tarjeta-eco" data-empaque="reutilizable">
+        <span class="badge">Reutilizable</span>
+        <h3>EcoJuices Campus</h3>
+        <p><strong>Ubicación:</strong> Plaza Central</p>
+        <p>Descuento especial al llevar tu propio vaso, mug o termo reutilizable.</p>
+      </article>
+
+      <article class="tarjeta tarjeta-eco" data-empaque="compostable">
+        <span class="badge">Compostable</span>
+        <h3>Green Coffee UPC</h3>
+        <p><strong>Ubicación:</strong> Pabellón B - Cafetería</p>
+        <p>Vasos, tapaderas y empaques hechos a base de almidón de maíz 100% compostable.</p>
+      </article>
+    </div>
+
+    <div id="mensaje-vacio-eco" class="mensaje-alerta" role="status" hidden>
+      <p>No se encontraron locales con este tipo de empaque.</p>
+      <button type="button" id="btn-reset-vacio-eco" class="boton boton-pequeno">Mostrar todos los locales</button>
+    </div>
+
+    <div class="bloque-reporte">
+      <h3>¿Conoces otro proveedor sostenible en el campus?</h3>
+      <p>Envía tu reporte o sugerencia para agregarlo al directorio del campus:</p>
+      <form id="form-sugerencia" class="formulario-eco">
+        <div class="campo">
+          <label for="nombre-proveedor">Nombre del establecimiento:</label>
+          <input type="text" id="nombre-proveedor" required maxlength="80" class="input-control" placeholder="Ej. Frutería Central">
+        </div>
+        <div class="campo">
+          <label for="tipo-empaque-sugerido">Tipo de empaque:</label>
+          <select id="tipo-empaque-sugerido" required class="input-control">
+            <option value="">Seleccione una opción</option>
+            <option value="biodegradable">Biodegradable</option>
+            <option value="reutilizable">Reutilizable</option>
+            <option value="compostable">Compostable</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="detalles-proveedor">Detalles o ubicación:</label>
+          <textarea id="detalles-proveedor" rows="3" maxlength="200" class="input-control" placeholder="Ubicación o envases utilizados..."></textarea>
+        </div>
+        <button type="submit" class="boton">Enviar sugerencia</button>
+      </form>
+      <p id="confirmacion-sugerencia" class="mensaje-exito" role="status" hidden>¡Gracias! Tu propuesta se ha agregado al directorio de esta sesión.</p>
+    </div>
+  </section>
+
+  <section id="orientador" class="seccion fondo" tabindex="-1">
+    <div class="contenedor">
+      <p class="etiqueta">Guía de Segregación de Residuos</p>
+      <h2>Mapa Interactivo de Reciclaje UPC</h2>
+      <p>Selecciona un pabellón en el filtro o haz clic en los puntos del mapa para ubicar la estación de acopio más cercana:</p>
+
+      <div class="filtros-contenedor">
+        <label for="filtro-pabellon"><strong>Filtrar Pabellón:</strong></label>
+        <select id="filtro-pabellon" class="input-control">
+          <option value="todos">Todos los pabellones</option>
+          <option value="pabellon-a">Pabellón A</option>
+          <option value="pabellon-b">Pabellón B</option>
+          <option value="pabellon-c">Pabellón C</option>
+        </select>
+        <button type="button" id="btn-limpiar-pabellon" class="boton boton-limpiar" hidden>Mostrar todos</button>
+      </div>
+
+      <div class="mapa-contenedor">
+        <div class="mapa-grafico" id="mapa-campus" role="region" aria-label="Croquis interactivo de estaciones de reciclaje">
+          <svg class="mapa-rutas" viewBox="0 0 500 340" aria-hidden="true">
+            <path d="M120 85 L250 170 L380 75 M250 170 L250 265" stroke="#cfa987" stroke-width="6" stroke-dasharray="8 6" fill="none"/>
+            <circle cx="250" cy="170" r="14" fill="#fffaf3" stroke="#87402e" stroke-width="2"/>
+            <text x="250" y="174" text-anchor="middle" font-size="9" fill="#87402e" font-weight="bold">Plaza</text>
+          </svg>
+
+          <div class="zona-pabellon pab-a">Pabellón A</div>
+          <div class="zona-pabellon pab-b">Pabellón B</div>
+          <div class="zona-pabellon pab-c">Pabellón C</div>
+
+          <button type="button" class="pin-reciclaje activo" data-pabellon="pabellon-a" style="top: 35%; left: 22%;" aria-pressed="true" aria-label="Seleccionar Estación A1 en Pabellón A">
+            📍 <span class="pin-etiqueta">Estación A1</span>
+          </button>
+          <button type="button" class="pin-reciclaje" data-pabellon="pabellon-b" style="top: 24%; left: 68%;" aria-pressed="false" aria-label="Seleccionar Estación B2 en Pabellón B">
+            📍 <span class="pin-etiqueta">Estación B2</span>
+          </button>
+          <button type="button" class="pin-reciclaje" data-pabellon="pabellon-c" style="top: 68%; left: 48%;" aria-pressed="false" aria-label="Seleccionar Estación C1 en Pabellón C">
+            📍 <span class="pin-etiqueta">Estación C1</span>
+          </button>
+        </div>
+
+        <div id="detalle-mapa" class="panel-detalle-mapa" aria-live="polite">
+          <span class="badge" id="mapa-badge-pabellon">Pabellón A</span>
+          <h3 id="mapa-titulo-estacion">Estación A1 - Planta Baja</h3>
+          <p><strong>Ubicación exacta:</strong> <span id="mapa-ubicacion-estacion">Frente al ascensor principal</span></p>
+          <p><strong>Tipos de residuos aceptados:</strong></p>
+          <ul id="mapa-residuos-lista" class="residuos-lista">
+            <li class="tag-plastico">Plástico (PET / Botellas)</li>
+            <li class="tag-papel">Papel y Cartón</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="contenedor-estaciones" class="tarjetas" style="margin-top: 2rem;">
+        <article class="tarjeta tarjeta-estacion" data-pabellon="pabellon-a">
+          <span class="numero">Pabellón A</span>
+          <h3>Estación A1 - Planta Baja</h3>
+          <p><strong>Ubicación:</strong> Frente al ascensor principal</p>
+          <ul class="residuos-lista">
+            <li class="tag-plastico">Plástico</li>
+            <li class="tag-papel">Papel y Cartón</li>
+          </ul>
+        </article>
+
+        <article class="tarjeta tarjeta-estacion" data-pabellon="pabellon-b">
+          <span class="numero">Pabellón B</span>
+          <h3>Estación B2 - Piso 2</h3>
+          <p><strong>Ubicación:</strong> Al lado de la escalera de emergencia</p>
+          <ul class="residuos-lista">
+            <li class="tag-plastico">Plástico</li>
+            <li class="tag-organico">Orgánicos</li>
+            <li class="tag-general">General / No reciclable</li>
+          </ul>
+        </article>
+
+        <article class="tarjeta tarjeta-estacion" data-pabellon="pabellon-c">
+          <span class="numero">Pabellón C</span>
+          <h3>Estación C1 - Patio Central</h3>
+          <p><strong>Ubicación:</strong> Salida hacia las áreas verdes</p>
+          <ul class="residuos-lista">
+            <li class="tag-plastico">Plástico</li>
+            <li class="tag-papel">Papel y Cartón</li>
+            <li class="tag-organico">Orgánicos</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="puntos-verde" class="seccion contenedor" tabindex="-1">
+    <p class="etiqueta">Sistema de Incentivos ODS 12</p>
+    <h2>Tus Green Points y Beneficios</h2>
+    <p>Acumula puntos por tus compras en locales sostenibles y por clasificar tus residuos en las estaciones de reciclaje del campus.</p>
+
+    <div class="tarjeta panel-puntos">
+      <div class="info-puntos">
+        <span>Puntos acumulados:</span>
+        <strong id="marcador-puntos">150 Pts</strong>
+      </div>
+      <div class="acciones-puntos">
+        <button id="btn-simular-reciclaje" class="boton" type="button">+ Simular Reciclaje (+50 Pts)</button>
+        <button id="btn-simular-compra" class="boton boton-secundario" type="button">+ Simular Compra Eco (+30 Pts)</button>
+        <button id="btn-reiniciar-puntos" class="boton boton-limpiar" type="button">Reiniciar (150 Pts)</button>
+      </div>
+    </div>
+
+    <div id="estado-canje" class="mensaje-exito" role="status" hidden></div>
+
+    <h3>Catálogo de Beneficios</h3>
+    <div id="contenedor-beneficios" class="tarjetas" aria-live="polite"></div>
+  </section>
+
+  <section id="testimonios" class="seccion fondo" tabindex="-1">
+    <div class="contenedor">
+      <h2>Testimonios de la Comunidad UPC</h2>
+      <div class="tarjetas">
+        <blockquote class="tarjeta">
+          <p>“Filtrar las cafeterías por empaques eco-amigables me ayuda muchísimo a tomar decisiones de compra responsables en el campus.”</p>
+          <cite>— <strong>Luciana Ayarza</strong>, Estudiante de la UPC</cite>
+        </blockquote>
+        <blockquote class="tarjeta">
+          <p>“El mapa interactivo de los pabellones hace que reciclar botellas PET sea rapidísimo. ¡Y encima acumulo puntos verdes para el cafetín!”</p>
+          <cite>— <strong>Leonardo Del Carmen</strong>, Estudiante de la UPC</cite>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" class="seccion contenedor" tabindex="-1">
+    <div class="dos-columnas">
+      <div>
+        <p class="etiqueta">Súmate a la campaña</p>
+        <h2>¿Tienes una propuesta o iniciativa?</h2>
+        <p>Escríbenos si deseas registrar tu cafetería eco-amigable o participar en las brigadas de reciclaje en la UPC.</p>
+        <p class="nota">Formulario de demostración académica. Guarda el resumen local para tu vista de confirmación.</p>
+      </div>
+
+      <form id="form-contacto" action="confirmacion.html" method="get" class="formulario">
+        <label for="nombre">Nombre completo</label>
+        <input id="nombre" name="nombre" type="text" required maxlength="60" placeholder="Ejemplo: Ana Torres" autocomplete="off">
+
+        <label for="correo">Correo institucional (@upc.edu.pe)</label>
+        <input id="correo" name="correo" type="email" required placeholder="u2023xxxx@upc.edu.pe" autocomplete="off">
+
+        <label for="actividad">Tema de interés</label>
+        <select id="actividad" name="actividad" required>
+          <option value="">Selecciona una opción</option>
+          <option value="Consulta sobre Green Points">Consulta sobre Green Points</option>
+          <option value="Sugerir local de comida eco-amigable">Sugerir local de comida eco-amigable</option>
+          <option value="Voluntariado en campañas de reciclaje">Voluntariado en campañas de reciclaje</option>
+        </select>
+
+        <label for="detalle">Mensaje o propuesta</label>
+        <textarea id="detalle" name="detalle" required minlength="8" maxlength="240" rows="3" placeholder="Escribe tu consulta o sugerencia aquí..."></textarea>
+
+        <div class="checkbox-fila">
+          <input id="acepto" type="checkbox" required>
+          <label for="acepto">Entiendo que es una simulación del proyecto académico.</label>
+        </div>
+
+        <button type="submit" class="boton">Enviar solicitud de prueba</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <p><strong>Mi UPC Sostenible</strong> · Proyecto ODS 12: Producción y Consumo Responsables</p>
+    <p>Contacto: contacto@upcsostenible.edu.pe | Campus Monterrico, Villa, San Isidro, San Miguel</p>
+    <nav class="redes" aria-label="Redes sociales del proyecto">
+      <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"><img src="iconos/facebook.svg" alt="" width="24" height="24">Facebook</a>
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"><img src="iconos/instagram.svg" alt="" width="24" height="24">Instagram</a>
+      <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><img src="iconos/youtube.svg" alt="" width="24" height="24">YouTube</a>
+    </nav>
+    <p>© 2026 Mi UPC Sostenible · Proyecto académico UPC · <a href="FUENTES.txt">Créditos de recursos</a></p>
+  </div>
+</footer>
+
+<!-- ASISTENTE EMERGENTE HAI (VOZ + CHAT GUIADO) -->
+<button type="button" id="hai-launcher" class="hai-launcher"
+        aria-haspopup="dialog" aria-expanded="false" aria-controls="hai-panel">
+  <span aria-hidden="true">💬</span>
+  <span>Asistente Eco</span>
+</button>
+
+<aside id="hai-panel" class="hai-panel" role="dialog" aria-modal="false"
+       aria-labelledby="hai-titulo" hidden>
+  <header class="hai-header">
+    <div>
+      <h2 id="hai-titulo">Asistente Mi UPC Sostenible</h2>
+      <p class="hai-transparencia">IA orientativa · Basada en guías del campus (no realiza trámites oficiales)</p>
+    </div>
+    <div class="hai-acciones-cabecera">
+      <button type="button" id="hai-reiniciar" class="hai-btn-icono"
+              title="Reiniciar conversación" aria-label="Reiniciar conversación">↺</button>
+      <button type="button" id="hai-cerrar" class="hai-btn-icono"
+              title="Cerrar asistente (Esc)" aria-label="Cerrar asistente">✕</button>
+    </div>
+  </header>
+
+  <div id="hai-alerta" class="hai-alerta" role="alert" hidden></div>
+
+  <div id="hai-mensajes" class="hai-mensajes" aria-live="polite"></div>
+
+  <div id="hai-sugerencias" class="hai-sugerencias" aria-label="Consultas rápidas"></div>
+
+  <form id="hai-formulario" class="hai-formulario">
+    <label for="hai-entrada" class="saltar">Escribe o dicta tu consulta</label>
+    <input type="text" id="hai-entrada" placeholder="Pregunta por reciclaje, empaques o puntos..." autocomplete="off">
+    <button type="button" id="hai-voz" class="hai-btn-voz"
+            aria-label="Dictar consulta por voz" aria-pressed="false" title="Dictar por voz">🎤</button>
+    <button type="submit" class="hai-btn-enviar">Enviar</button>
+  </form>
+</aside>
+
+</body>
+</html>
